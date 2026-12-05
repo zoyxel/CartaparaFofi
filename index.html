@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carta con globos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Bagel+Fat+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8e3fb;--ui:#ffffff;--ui-ink:#2b2340;--line:#c9c0ee;--paper:#fffdf8;--ink:#2b2340;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17132b;--ui:#251f42;--ui-ink:#f0ecff;--line:#3b3363}}
+:root[data-theme="dark"]{--bg:#17132b;--ui:#251f42;--ui-ink:#f0ecff;--line:#3b3363}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ui-ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
+main{max-width:600px;margin:0 auto;padding:64px 16px 40px;position:relative}
+.card{position:relative;background:var(--paper);color:var(--ink);border-radius:6px;padding:64px 28px 36px;box-shadow:0 14px 40px rgba(40,25,90,.22);transition:background .3s}
+.bunting{position:absolute;top:0;left:0;right:0;display:none;justify-content:space-between;padding:0 6px}
+.card.has-bunting .bunting{display:flex}
+.bunting span{width:11%;aspect-ratio:1/1.1;clip-path:polygon(0 0,100% 0,50% 100%)}
+h1{font-family:"Bagel Fat One","Trebuchet MS",sans-serif;font-weight:400;font-size:clamp(30px,8vw,44px);line-height:1.1;margin:0 0 18px;text-align:center}
+.body{font-family:Caveat,"Segoe Print",cursive;font-size:clamp(22px,5.4vw,27px);line-height:1.45;max-width:46ch;margin:0 auto}
+.body p{margin:0 0 .7em}
+.sign{text-align:right;font-weight:700}
+.bq{position:absolute;top:-58px;display:flex;align-items:flex-end;z-index:3}
+.bq.l{left:-6px}.bq.r{right:-6px;flex-direction:row-reverse}
+.b{all:unset;cursor:pointer;display:block;width:54px;margin:0 -8px;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.b:nth-child(2){width:64px;animation-delay:-1.3s;margin-bottom:12px}
+.b:nth-child(3){width:48px;animation-delay:-2.4s}
+.b:focus-visible{outline:3px solid #8a6bf0;outline-offset:2px;border-radius:50%}
+.b svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+#sky .b{position:absolute;bottom:-120px;pointer-events:auto;margin:0;animation:rise var(--t) linear forwards,sway 3s ease-in-out infinite}
+@keyframes rise{to{bottom:112%}}
+.panel{margin-top:22px;background:var(--ui);color:var(--ui-ink);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:14px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.row>strong{font-size:14px;min-width:64px}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{border-color:#8a6bf0;box-shadow:0 0 0 3px rgba(138,107,240,.35)}
+.chip{font:inherit;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.chip[aria-pressed="true"]{background:#8a6bf0;border-color:#8a6bf0;color:#fff}
+.go{font:inherit;font-weight:600;padding:11px 16px;border-radius:12px;border:0;background:#ff6b5e;color:#1f1020;cursor:pointer}
+.go.alt{background:transparent;border:1px solid var(--line);color:inherit;font-weight:500}
+button:focus-visible{outline:3px solid #8a6bf0;outline-offset:2px}
+.deco{position:absolute;inset:0;pointer-events:none}.deco span{position:absolute;display:block}.deco .c{border-radius:50%}.deco .s{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.deco .h{clip-path:path("M7 12C-3 5 2 -1 7 3C12 -1 17 5 7 12Z")}
+.deco .s,.deco .h{animation:tw 3.2s ease-in-out infinite}
+.deco span:nth-child(2n){animation-delay:-1.1s}.deco span:nth-child(3n){animation-delay:-2.1s}
+@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.scene{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:12px;margin-top:22px}
+.gift{width:52px;flex:none;display:block}
+.gift.sm{width:42px}
+@media (prefers-reduced-motion:reduce){.deco .s,.deco .h{animation:none}}
+.card{transition:background-color .8s,color .8s}
+.card.night{--paper:#221d4f;--ink:#f3efff}
+.moon{position:absolute;right:4px;top:-18px;width:46px;height:46px;border-radius:50%;box-shadow:inset -14px 6px 0 0 #fff3c4;opacity:0;transform:scale(.6);transition:opacity .8s,transform .8s;filter:drop-shadow(0 0 8px rgba(255,243,196,.85))}
+.card.night .moon{opacity:1;transform:scale(1)}
+.card.night .deco{filter:drop-shadow(0 0 5px #fff3c4)}
+.card.night .deco span{background:#fff3c4 !important;animation:tw 1.8s ease-in-out infinite}
+.card.night .deco span:nth-child(2n){animation-delay:-.7s}
+@media (prefers-reduced-motion:reduce){.card.night .deco span{animation:none}}
+.cake{all:unset;display:block;margin:0;width:min(190px,52%);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cake svg{display:block;width:100%;height:auto}
+.cake:focus-visible{outline:3px solid #8a6bf0;outline-offset:4px;border-radius:12px}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.2s ease-in-out infinite;transition:opacity .3s}
+.cake.out .flame{opacity:0;animation:none}
+@keyframes flick{0%,100%{transform:scale(1)}50%{transform:scale(.88,1.12)}}
+@media (prefers-reduced-motion:reduce){.flame{animation:none}}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.hint{font-size:13px;opacity:.75;margin:14px 4px 0;text-align:center}
+@media (prefers-reduced-motion:reduce){.b{animation:none}}
+@media print{#sky,.panel,.hint{display:none}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main>
+  <article class="card has-bunting" id="card">
+    <div class="bunting" id="bunting" aria-hidden="true"></div>
+    <div class="deco" aria-hidden="true">
+      <span class="s" style="top:24%;left:8px;width:14px;height:14px;background:#c4b5fd"></span>
+      <span class="c" style="top:38%;right:10px;width:9px;height:9px;background:#a9e3d6"></span>
+      <span class="s" style="top:52%;right:7px;width:15px;height:15px;background:#ffb3c7"></span>
+      <span class="c" style="top:64%;left:11px;width:8px;height:8px;background:#ffd9a0"></span>
+      <span class="s" style="top:78%;left:8px;width:13px;height:13px;background:#a9e3d6"></span>
+      <span class="c" style="top:86%;right:11px;width:10px;height:10px;background:#c4b5fd"></span>
+      <span class="s" style="top:14%;right:9px;width:13px;height:13px;background:#ffd9a0"></span>
+      <span class="h" style="top:31%;left:9px;width:14px;height:12px;background:#ffb3c7"></span>
+      <span class="c" style="top:46%;left:12px;width:8px;height:8px;background:#a9e3d6"></span>
+      <span class="h" style="top:70%;right:8px;width:14px;height:12px;background:#c4b5fd"></span>
+      <span class="c" style="top:76%;right:13px;width:7px;height:7px;background:#ffd9a0"></span>
+      <span class="s" style="top:93%;left:10px;width:14px;height:14px;background:#ffb3c7"></span>
+      <span class="h" style="top:94%;right:9px;width:14px;height:12px;background:#a9e3d6"></span>
+    </div>
+    <div class="bq l" id="bqL"></div>
+    <div class="bq r" id="bqR"></div>
+    <h1>¡Feliz cumpleaños Fofi!</h1>
+    <div class="body">
+      <p>Dear manita Ana:</p>
+      <p>El tiempo pasa demasiado rápido, no nos damos cuenta hasta que llega una fecha especial, la mayoría de recuerdos que tengo tuyos son de cuando estabas en la guardería y de la primera vez que te fui a visitar a Bucaramanga, que me recibiste con un fuerte abrazo y te cargué por un buen rato. Ese fue mi primer recuerdo tuyo desde que tengo uso de razón y hoy ya estás cumpliendo 14 años. Lamento no estar contigo, lo intenté pero no se pudo, me hubiese gustado haberte despertado hoy, por esa razón te hice esta carta. Ana Sofía, te deseo mucha felicidad y que pases un día inolvidable.</p>
+      <p style="text-align:center;font-weight:700">Feliz cumpleaños</p>
+      <p>Psdt: toca el pastel y los globos</p>
+      <p class="sign">Con cariño,<br>Tu hermano</p>
+    </div>
+    <div class="scene">
+      
+    <button class="cake" id="cake" aria-label="Pastel de cumpleaños: toca para apagar o encender las velas">
+      <svg viewBox="0 0 200 150" aria-hidden="true">
+        <ellipse cx="100" cy="138" rx="84" ry="8" fill="#a9e3d6"/>
+        <rect x="35" y="92" width="130" height="44" rx="10" fill="#ffd9a0"/>
+        <rect x="35" y="92" width="130" height="12" rx="6" fill="#c4b5fd"/>
+        <circle cx="58" cy="118" r="3" fill="#ffb3c7"/><circle cx="84" cy="124" r="3" fill="#a9e3d6"/><circle cx="112" cy="117" r="3" fill="#c4b5fd"/><circle cx="140" cy="124" r="3" fill="#ffb3c7"/>
+        <rect x="60" y="58" width="80" height="36" rx="9" fill="#ffb3c7"/>
+        <rect x="60" y="58" width="80" height="11" rx="5.5" fill="#a9e3d6"/>
+        <rect x="79" y="38" width="6" height="20" rx="2" fill="#c4b5fd"/>
+        <rect x="97" y="38" width="6" height="20" rx="2" fill="#ffd9a0"/>
+        <rect x="115" y="38" width="6" height="20" rx="2" fill="#a9e3d6"/>
+        <g class="flame"><ellipse cx="82" cy="29" rx="4.5" ry="8" fill="#ffd36b"/><ellipse cx="82" cy="32" rx="2" ry="4" fill="#fff3c4"/></g>
+        <g class="flame" style="animation-delay:-.4s"><ellipse cx="100" cy="29" rx="4.5" ry="8" fill="#ffd36b"/><ellipse cx="100" cy="32" rx="2" ry="4" fill="#fff3c4"/></g>
+        <g class="flame" style="animation-delay:-.8s"><ellipse cx="118" cy="29" rx="4.5" ry="8" fill="#ffd36b"/><ellipse cx="118" cy="32" rx="2" ry="4" fill="#fff3c4"/></g>
+      </svg>
+    </button>
+      <div class="moon" aria-hidden="true"></div>
+    </div>
+    <div class="actions">
+      <button class="go alt" id="release">Soltar globos</button>
+      <button class="go alt" id="refill">Reponer globos</button>
+    </div>
+  </article>
+
+</main>
+<script>
+var SETS={fiesta:["#ff6b5e","#ffc23c","#2bb3a3","#8a6bf0"],pastel:["#ffb3c7","#ffd9a0","#a9e3d6","#c4b5fd"],intenso:["#e63946","#1d3557","#f4a261","#2a9d8f"]};
+var PAPERS=["#fffdf8","#ffe6ee","#e2f5ef","#fff1c2"];
+var cur="pastel";
+var card=document.getElementById("card");
+function pick(){var s=SETS[cur];return s[Math.floor(Math.random()*s.length)];}
+function make(c){
+  var b=document.createElement("button");
+  b.className="b";b.dataset.c=c;b.setAttribute("aria-label","Globo: toca para reventarlo");
+  b.innerHTML='<svg viewBox="0 0 60 100" aria-hidden="true"><ellipse cx="30" cy="30" rx="24" ry="29" fill="'+c+'"/><ellipse cx="21" cy="19" rx="6" ry="9" fill="#fff" opacity=".4" transform="rotate(25 21 19)"/><path d="M26 58h8l-4 5z" fill="'+c+'"/><path d="M30 63c-8 12 8 22 0 35" stroke="currentColor" fill="none" stroke-width="1.6" opacity=".5"/></svg>';
+  b.addEventListener("click",function(){pop(b);});
+  return b;
+}
+function pop(el){
+  var r=el.getBoundingClientRect(),c=el.dataset.c,x=r.left+r.width/2,y=r.top+r.height*0.3;
+  for(var i=0;i<12;i++){
+    var d=document.createElement("div"),a=Math.random()*6.283,k=40+Math.random()*60;
+    d.style.cssText="position:fixed;z-index:30;pointer-events:none;width:8px;height:8px;border-radius:50%;background:"+c+";left:"+x+"px;top:"+y+"px";
+    document.body.appendChild(d);
+    var an=d.animate([{transform:"translate(0,0)",opacity:1},{transform:"translate("+Math.cos(a)*k+"px,"+(Math.sin(a)*k+20)+"px)",opacity:0}],{duration:600,easing:"ease-out"});
+    an.onfinish=(function(n){return function(){n.remove();};})(d);
+  }
+  el.remove();
+}
+function fill(){
+  ["bqL","bqR"].forEach(function(id){
+    var q=document.getElementById(id);q.innerHTML="";
+    for(var i=0;i<3;i++)q.appendChild(make(pick()));
+  });
+  var bt=document.getElementById("bunting");bt.innerHTML="";
+  for(var j=0;j<8;j++){var s=document.createElement("span");s.style.background=SETS[cur][j%4];bt.appendChild(s);}
+}
+function release(n){
+  var sky=document.getElementById("sky");
+  for(var i=0;i<(n||9);i++){
+    var b=make(pick());
+    b.style.left=(3+Math.random()*88)+"%";
+    b.style.width=(44+Math.random()*30)+"px";
+    b.style.setProperty("--t",(6+Math.random()*5)+"s");
+    b.style.animationDelay=(Math.random()*(n?3:1.5))+"s,0s";
+    b.addEventListener("animationend",function(e){if(e.animationName==="rise")e.currentTarget.remove();});
+    sky.appendChild(b);
+  }
+}
+document.getElementById("release").addEventListener("click",function(){release();});
+document.getElementById("refill").addEventListener("click",fill);
+document.getElementById("cake").addEventListener("click",function(){var o=this.classList.toggle("out");card.classList.toggle("night",o);});
+fill();
+release(45);
+</script>
+</body>
+</html>
